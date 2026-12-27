@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ôn tập tiếng Anh học kì 1</title>
+<meta name="claude:search" content="Trò chơi ôn tập tiếng Anh học kì 1 cho học sinh lớp 3, chương trình Global Success. Chọn dạng bài, trả lời, xem đáp án và giải thích rồi sang câu tiếp theo. Giao diện nhiều màu, có tính sao.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#cfeeff;--card:#fff;--ink:#25235a;--soft:#f0f4ff;--ok:#c9f5cf;--no:#ffd9d6;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171a3a;--card:#242852;--ink:#f1f2ff;--soft:#30356a;--ok:#1f5a35;--no:#6b2b35;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#171a3a;--card:#242852;--ink:#f1f2ff;--soft:#30356a;--ok:#1f5a35;--no:#6b2b35;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 19px/1.45 'Baloo 2',system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1{font-size:2rem;line-height:1.15;margin:8px 0;text-align:center}
+button{font:700 1.05rem 'Baloo 2',system-ui,sans-serif;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:10px 14px;box-shadow:0 5px 0 var(--ink);cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible{outline:4px solid #ff8a00;outline-offset:3px}
+button:disabled{cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:16px}
+.tile{color:#25235a;min-height:112px}
+.tile b{display:block;font-size:2rem}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:26px;padding:18px;margin-top:14px;text-align:center}
+.pic{font-size:4.5rem;line-height:1.3}
+.q{font-size:1.45rem;font-weight:800;margin:4px 0 14px}
+.story{background:var(--soft);border-radius:16px;padding:12px;text-align:left;margin-bottom:12px}
+.opts{display:grid;gap:12px}
+.ok{background:var(--ok)!important}.no{background:var(--no)!important}
+.line{min-height:62px;border-bottom:4px dashed var(--ink);margin-bottom:16px}
+.words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.fb{border-radius:18px;padding:12px;margin:16px 0}
+.bar{height:14px;background:var(--card);border-radius:9px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:#ff8a00}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.eraser{display:inline-block;width:100px;height:46px;border-radius:12px;background:linear-gradient(90deg,#ff82ad 50%,#4ba3ff 50%);transform:rotate(-18deg)}
+</style></head><body><main id="app"></main>
+<script>
+const E='<span class="eraser" role="img" aria-label="cục tẩy"></span>';
+// [hình, câu hỏi, "đúng|sai|sai" hoặc câu cần xếp, giải thích]
+const S=[
+['👀','Nhìn hình, chọn từ','#ffd66b',[
+['👁️','Đây là gì?','eye|ear|nose','eye là con mắt.'],['👃','Đây là gì?','nose|hand|eye','nose là cái mũi.'],['✋','Đây là gì?','hand|head|ear','hand là bàn tay.'],['👂','Đây là gì?','ear|eye|nose','ear là cái tai.'],['📗','Đây là gì?','book|ruler|bag','book là quyển sách.'],[E,'Đây là gì?','eraser|ruler|pencil','eraser là cục tẩy.'],['📏','Đây là gì?','ruler|pen|book','ruler là thước kẻ.'],['🎒','Đây là gì?','school bag|pencil case|book','school bag là cặp sách.'],['📚','Đây là nơi nào?','library|classroom|playground','library là thư viện.'],['🛝','Đây là nơi nào?','playground|library|classroom','playground là sân chơi.'],['🎤','Bạn ấy làm gì?','singing|swimming|drawing','singing là ca hát.'],['🏊','Bạn ấy làm gì?','swimming|singing|dancing','swimming là bơi.'],['🧍⬆️','Hành động nào?','stand up|sit down|come in','stand up là đứng lên.'],['🪑⬇️','Hành động nào?','sit down|stand up|open','sit down là ngồi xuống.'],['⚽','Trò gì đây?','play football|play chess|play badminton','play football là đá bóng.'],['♟️','Trò gì đây?','play chess|play football|play badminton','play chess là chơi cờ vua.']]],
+['⭕','Đọc và chọn','#ff9fbd',[
+['🧒','My name ___ Ben.','is|are','My name là một tên, nên dùng is.'],['🎂','How old ___ you?','are|is','you luôn đi với are.'],['👭','This ___ my friend, Mai.','is|am','This đi với is.'],['📗','___ this your book?','Is|Are','Hỏi về this thì dùng Is.'],['🏊','I like ___.','swimming|swim','Sau like thêm -ing.'],['📖','Open ___ book, please.','your|you','your book là sách của bạn.'],['🚪','May I ___ in?','come|coming','Sau May I, động từ giữ nguyên.'],[E,'Do you have ___ eraser?','an|a','eraser bắt đầu bằng âm e nên dùng an.'],['🎨','What colour ___ they?','are|is','they đi với are.'],['⚽','I ___ football at break time.','play|plays','I đi với play, không thêm s.']]],
+['🔗','Nối câu hỏi và trả lời','#9be7a0',[
+['👧',"What's your name?","My name's Lucy.|I'm eight years old.|Fine, thank you.",'Hỏi tên thì trả lời My name’s…'],['8️⃣','How old are you?',"I'm eight years old.|Fine, thank you.|It's a nose.",'How old hỏi tuổi.'],['😊','How are you?',"Fine, thank you.|I'm eight years old.|Yes, it is.",'How are you hỏi thăm sức khỏe.'],['👃',"What's this?","It's a nose.|They're blue.|I like dancing.",'What’s this hỏi đây là gì.'],['💃',"What's your hobby?",'I like dancing.|Yes, you can.|Yes, it is.','hobby là sở thích.'],['🏫','Is this our library?','Yes, it is.|Yes, you can.|I play chess.','Is this… trả lời Yes, it is.'],['🚪','May I come in?','Yes, you can.|Yes, it is.|I play chess.','Xin phép vào lớp: Yes, you can.'],['📏','Do you have a ruler?',"No, I don't.|Yes, it is.|Yes, you can.",'Do you…? trả lời bằng do / don’t.'],['🖊️🖊️','What colour are they? (bút màu xanh)',"They're blue.|It's a nose.|I like dancing.",'Nhiều đồ vật dùng They’re.'],['♟️','What do you do at break time?','I play chess.|I like dancing.|Fine, thank you.','Hỏi làm gì giờ ra chơi.']]],
+['💬','Nhìn hình và trả lời','#a9d4ff',[
+['🧒 Ben',"What's your name?","My name's Ben.|I'm Mai.|It's Ben's book.",'Tên trên hình là Ben.'],['🎂8','How old are you?',"I'm eight years old.|I'm nine years old.|I'm eight year.",'Bánh có số 8, years có s.'],['👃',"What's this?","It's a nose.|It's an ear.|It's a hand.",'Mũi tên chỉ vào mũi.'],['🖍️',"What's your hobby?",'I like drawing.|I like singing.|I like draw.','Bạn đang vẽ. Sau like thêm -ing.'],['📚✅','Is this our library?','Yes, it is.|No, it isn’t.|Yes, I do.','Dấu ✓ nghĩa là Yes.'],['✏️✅','Do you have a pencil?','Yes, I do.|No, I don’t.|Yes, it is.','Do you…? trả lời Yes, I do.'],['📏📏','What colour are they? (thước vàng)',"They're yellow.|It's yellow.|They're green.",'Hai cái thước nên dùng They’re.'],['🏸','What do you do at break time?','I play badminton.|I play football.|I play chess.','🏸 là cầu lông.']]],
+['✏️','Điền vào chỗ trống','#d6b8ff',[
+['🧒 Ben','I ___ Ben.','am|is|are','I đi với am.'],['👭','This ___ my friend, Mai.','is|am|are','This đi với is.'],['✋',"It's a ___.",'hand|ear|nose','Hình bàn tay.'],['🎤','I like ___.','singing|sing|dancing','Hát là singing.'],['📖','___ your book, please.','Open|Close|Touch','Hình quyển sách đang mở.'],['🚪','May I ___ in?','come|comes|coming','May I come in? là xin vào lớp.'],[E,'I have an ___.','eraser|ruler|pen','an đứng trước eraser.'],['🖊️','It ___ red.','is|are|am','It đi với is.'],['📘📘','They ___ blue.','are|is|am','They đi với are.'],['♟️','I ___ chess at break time.','play|plays|playing','I đi với play.']]],
+['🧩','Sắp xếp thành câu','#ffb985',[
+['🧒','Tên mình là Ben.','My name is Ben .','Thứ tự: My name + is + tên.'],['❓','Hỏi tuổi','How old are you ?','How old đứng đầu câu hỏi.'],['🤝','Giới thiệu bạn','This is my friend .','This is + người.'],['👃','Chạm vào mũi','Touch your nose .','Câu mệnh lệnh bắt đầu bằng động từ.'],['🎤','Sở thích ca hát','I like singing .','I like + việc-ing.'],['🏫','Hỏi về lớp học','Is this our classroom ?','Câu hỏi đưa Is lên đầu.'],['📖','Mời mở sách','Open your book , please .','please đứng cuối, sau dấu phẩy.'],['🚪','Xin vào lớp','May I come in ?','May I + động từ.'],['📏','Hỏi về thước kẻ','Do you have a ruler ?','Do you have…?'],['⚽','Giờ ra chơi','I play football at break time .','at break time đứng cuối câu.']]],
+['❔','Tìm câu hỏi đúng','#8fe3df',[
+['👧',"My name's Mary.","What's your name?|How are you?|What's this?",'Câu trả lời nói về tên.'],['🎂',"I'm nine years old.",'How old are you?|How are you?|What colour is it?','Nói về tuổi.'],['👃',"It's a nose.","What's this?|What's your name?|What's your hobby?",'Nói về một vật.'],['🏊','I like swimming.',"What's your hobby?|What's this?|How old are you?",'Nói về sở thích.'],['📚','Yes, it is. This is our library.','Is this our library?|Do you have a library?|What colour is it?','Yes, it is trả lời câu Is this…?'],['📏','Yes, I do. I have a ruler.','Do you have a ruler?|Is this a ruler?|May I come in?','Yes, I do trả lời câu Do you…?'],['✏️✏️',"They're green.",'What colour are they?|What colour is it?|What are you?','They’re đi với are they.'],['🏀','I play basketball at break time.','What do you do at break time?|What’s your name?|Do you like chess?','Hỏi hoạt động giờ ra chơi.']]],
+['📖','Đọc hiểu: đúng hay sai','#ffe27a',[
+['👧','Her name is Mai.','T',"Bài viết: My name's Mai."],['🎂','Mai is nine years old.','F','Mai 8 tuổi (eight).'],['🧒','Ben is Mai’s friend.','T','This is my friend, Ben.'],['👝','Mai has a pencil case.','T','I have a school bag and a pencil case.'],['🎒','Mai’s school bag is blue.','T','My school bag is blue.'],['👝','Mai’s pencil case is green.','F','Hộp bút màu vàng (yellow).'],['🖍️','Mai likes drawing.','T','I like drawing.'],['⚽','Mai plays football at break time.','F','Mai chơi cầu lông (badminton).']],"Hello! My name's Mai. I'm eight years old. This is my friend, Ben. I have a school bag and a pencil case. My school bag is blue. My pencil case is yellow. I like drawing. At break time, I play badminton. Ben plays chess."],
+['🔍','Sửa lỗi sai','#ffaaa0',[
+['🎂','I is eight years old.','I am eight years old.|I are eight years old.|I is eight year old.','I đi với am.'],['👫','This are my friend.','This is my friend.|This am my friend.|These is my friend.','This đi với is.'],['🏊','I like swim.','I like swimming.|I likes swim.|I like swims.','Sau like thêm -ing.'],['🚪','May I comes in?','May I come in?|May I coming in?|May I to come in?','Sau May I, động từ không thêm s.'],[E,'I have a eraser.','I have an eraser.|I has a eraser.|I have the a eraser.','Trước eraser dùng an.'],['🎒🎒','What colour is they?','What colour are they?|What colour am they?|What colour they is?','they đi với are.']]],
+['🎯','Tìm từ khác loại','#b9e769',[
+['✏️','Từ nào khác loại?','nose|pen|ruler|pencil','nose là bộ phận cơ thể, còn lại là đồ dùng học tập.'],['🎨','Từ nào khác loại?','library|red|blue|yellow','library là nơi chốn, còn lại là màu sắc.'],['🎈','Từ nào khác loại?','book|singing|dancing|swimming','book là đồ vật, còn lại là hoạt động.'],['🧍','Từ nào khác loại?','school bag|ear|eye|hand','school bag không phải bộ phận cơ thể.'],['🔢','Từ nào khác loại?','classroom|seven|eight|ten','classroom là lớp học, còn lại là số.']]],
+['🗨️','Hoàn thành hội thoại','#f6b3f0',[
+['🧒','Ben: Hello! My ___ is Ben.','name|your|do','My name is… là giới thiệu tên.'],['👧','Mai: I’m ___ years old.','eight|blue|name','Chỗ này cần số tuổi.'],['🧒','Ben: What’s ___ hobby?','your|do|have','your hobby là sở thích của bạn.'],['✏️','Ben: Do you ___ a pencil?','have|do|name','Do you have…? hỏi bạn có không.'],['👧','Mai: Yes, I ___. I have a pencil.','do|have|your','Câu hỏi Do, trả lời do.'],['🖍️','Ben: What colour is it? Mai: It’s ___.','blue|eight|name','Hỏi màu thì trả lời màu.']]],
+['🇬🇧','Dịch sang tiếng Anh','#9fc0ff',[
+['👦','Tên mình là Nam.','My name is Nam .','Tên mình = My name.'],['8️⃣','Mình tám tuổi.',"I'm eight years old .",'Tuổi: số + years old.'],['🤝','Đây là bạn của mình.','This is my friend .','Đây là = This is.'],['🏊','Mình thích bơi.','I like swimming .','thích bơi = like swimming.'],['📏','Bạn có một cái thước kẻ không?','Do you have a ruler ?','Bạn có…? = Do you have…?'],['⚽','Mình chơi bóng đá vào giờ ra chơi.','I play football at break time .','giờ ra chơi = break time.']]]
+];
+const app=document.getElementById('app'),best={};
+let s,i,score;
+const mix=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const btn=(h,f,c)=>{const b=el('button',c,h);b.onclick=f;return b};
+function home(){
+app.innerHTML='<h1>🌈 Cùng ôn tiếng Anh nào!</h1><div style="text-align:center">Tiếng Anh 3 Global Success, học kì 1. Con chọn một dạng bài nhé.</div>';
+const g=el('div','grid');
+S.forEach((x,n)=>{const b=btn(`<b>${x[0]}</b>${n+1}. ${x[1]}<br><small>${best[n]!=null?'⭐ '+best[n]+'/'+x[3].length:x[3].length+' câu'}</small>`,()=>start(n),'tile');b.style.background=x[2];g.append(b)});
+app.append(g);scrollTo(0,0)}
+function start(n){s=n;i=0;score=0;show()}
+function show(){
+const x=S[s],[pic,q,a,why]=x[3][i];
+app.innerHTML=`<div class="top"></div><div class="bar"><i style="width:${i/x[3].length*100}%"></i></div>`;
+app.firstChild.append(btn('🏠 Trang chủ',home),el('b','',`Câu ${i+1}/${x[3].length} ⭐ ${score}`));
+const c=el('div','card',(x[4]?`<div class="story">${x[4]}</div>`:'')+`<div class="pic">${pic}</div><div class="q">${q}</div>`);app.append(c);
+let done=false;
+const finish=(ok,right)=>{done=true;if(ok)score++;
+c.querySelectorAll('button').forEach(b=>b.disabled=true);
+c.append(el('div','fb '+(ok?'ok':'no'),`<b>${ok?'🎉 Giỏi quá!':'💪 Chưa đúng, cố lên!'}</b><br>Đáp án: <b>${right}</b><br>💡 ${why}`));
+const nx=btn(i+1<x[3].length?'Câu tiếp theo':'Xem kết quả',()=>{i++;i<x[3].length?show():end()});c.append(nx);nx.scrollIntoView({block:'nearest'})};
+if(s==5||s==11){
+const right=a.replace(/ ([.,?])/g,'$1'),line=el('div','line words'),pool=el('div','words'),all=a.split(' ');
+let order=mix(all);if(order.join(' ')==a)order.reverse();
+const check=btn('Kiểm tra',()=>{const ok=[...line.children].map(b=>b.textContent).join(' ')==a;line.classList.add(ok?'ok':'no');check.remove();finish(ok,right)});
+check.disabled=true;check.style.marginTop='16px';
+order.forEach(w=>{const b=btn(w,()=>{if(done)return;(b.parentNode==pool?line:pool).append(b);check.disabled=pool.children.length>0});pool.append(b)});
+c.append(line,pool,check);return}
+const tf=s==7,right=tf?(a=='T'?'True (Đúng)':'False (Sai)'):a.split('|')[0];
+const list=tf?['True (Đúng)','False (Sai)']:mix(a.split('|'));
+const o=el('div','opts');
+list.forEach(t=>{const b=btn(t,()=>{if(done)return;const ok=t==right;b.classList.add(ok?'ok':'no');[...o.children].find(y=>y.textContent==right).classList.add('ok');finish(ok,right)});o.append(b)});
+c.append(o)}
+function end(){
+const n=S[s][3].length;best[s]=Math.max(score,best[s]||0);
+app.innerHTML='';const c=el('div','card',`<div class="pic">${score==n?'🏆':score>=n*.7?'🌟':'🌱'}</div><h1>Con đúng ${score}/${n} câu</h1><p>${score==n?'Xuất sắc! Con đúng tất cả.':'Con làm lại để được thêm sao nhé!'}</p>`);
+const w=el('div','opts');w.append(btn('🔁 Làm lại',()=>start(s)));
+if(s+1<S.length)w.append(btn('Dạng bài tiếp theo',()=>start(s+1)));
+w.append(btn('🏠 Trang chủ',home));c.append(w);app.append(c)}
+home();
+</script></body></html>
